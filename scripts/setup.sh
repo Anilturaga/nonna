@@ -45,7 +45,7 @@ connection() { # provider-substring -> gateway base url, or empty
     const found = conns.filter((v) => String(v.provider ?? v.type ?? v.slug ?? "").toLowerCase().includes(want));
     const c = found[0];
     if (!c) process.exit(0);
-    const url = c.gateway_url ?? c.url ?? c.base_url;
+    const url = c.gateway_base_url ?? c.gateway_url ?? c.url ?? c.base_url;
     const id = c.connection_id ?? c.id;
     const slug = String(c.provider ?? c.slug ?? want);
     if (url) console.log(String(url).replace(/\/+$/, ""));
@@ -54,6 +54,8 @@ connection() { # provider-substring -> gateway base url, or empty
 }
 GITHUB_GATEWAY="${GITHUB_GATEWAY:-$(connection github)}"
 HF_GATEWAY="${HF_GATEWAY:-$(connection hugging)}"
+# Hub files (`<repo>/resolve/<rev>/<file>`) sit under /hub on the Hugging Face connector
+[[ -n "$HF_GATEWAY" && "$HF_GATEWAY" != */hub ]] && HF_GATEWAY="$HF_GATEWAY/hub"
 
 # ---------- code ----------
 say "fetching $REPO@$REF"
