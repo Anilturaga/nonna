@@ -29,7 +29,8 @@ if [[ -z "$CLAUDE" ]]; then
   echo "!! the claude CLI is not on PATH. Nonna's agent needs it (Sprites ship with it; run \`claude\` once to log in)." >&2
   exit 1
 fi
-if [[ ! -d "$HOME/.claude" ]]; then
+# ~/.claude ships with every Sprite; the login itself leaves credentials (or an API key in the env)
+if [[ ! -f "$HOME/.claude/.credentials.json" && -z "${ANTHROPIC_API_KEY:-}${CLAUDE_CODE_OAUTH_TOKEN:-}" ]]; then
   echo "!! claude has not been logged in yet. Run \`claude\`, finish the login, exit, then run this again." >&2
   exit 1
 fi
