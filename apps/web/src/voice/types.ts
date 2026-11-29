@@ -62,7 +62,8 @@ export interface VoiceEngine {
   /** Force conversation mode on (e.g. the user tapped the mic button instead of saying "Nonna"). */
   setConversation(on: boolean): void;
   /** Feed text as if it had been heard (dev/testing, or a typed fallback). */
-  injectTranscript(text: string): void;
+  /** as if the mic heard it; `final: false` is a partial (the words still coming) */
+  injectTranscript(text: string, final?: boolean): void;
   /** Change + persist the engine preference (`?voice=` does the same from the URL). */
   setPreference(p: EnginePreference): void;
   /** Change notifications for `getSnapshot()` (useSyncExternalStore). */

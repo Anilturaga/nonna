@@ -115,8 +115,8 @@ export class VoiceController implements VoiceEngine {
     this.changed();
   }
 
-  injectTranscript(text: string): void {
-    this.onHeard(this.active, { text, final: true });
+  injectTranscript(text: string, final = true): void {
+    this.onHeard(this.active, { text, final });
   }
 
   setPreference(p: EnginePreference): void {

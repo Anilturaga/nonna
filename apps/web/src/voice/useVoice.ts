@@ -6,7 +6,11 @@ let instance: VoiceController | null = null;
 
 /** The app-wide voice engine (created lazily; model download starts on first call). */
 export function getVoice(): VoiceController {
-  instance ??= new VoiceController();
+  if (!instance) {
+    instance = new VoiceController();
+    // ?demo: lets a recording script "speak" (window.__nonnaVoice.injectTranscript(text, final))
+    if (typeof location !== "undefined" && new URLSearchParams(location.search).has("demo")) (window as Window & { __nonnaVoice?: VoiceController }).__nonnaVoice = instance;
+  }
   return instance;
 }
 
