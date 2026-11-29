@@ -1,0 +1,13 @@
+{
+  "name": "@nonna/shared",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./seed": "./src/seed/index.ts"
+  },
+  "dependencies": {
+    "zod": "^4.6.7"
+  }
+}

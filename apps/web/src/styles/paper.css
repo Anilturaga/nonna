@@ -1,0 +1,83 @@
+/* Paper, ink, dock. Palette and type from mockups/v3/paper.css (approved). */
+:root {
+  --paper: #f5eee0; --paper2: #fbf7ee; --ink: #4a3f38; --ink2: #8a7c70; --ink3: #b8aa9a; --line: rgba(184,170,154,.45);
+  --accent: #c2604a; --sage: #7d9471; --warm: #e8885c;
+  --hand: "Klee One", "Zen Maru Gothic", cursive; --body: "Zen Maru Gothic", system-ui, sans-serif;
+  --ease: cubic-bezier(.2,.7,.2,1);
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body, #root { height: 100%; margin: 0; }
+body {
+  background: var(--paper); color: var(--ink); font-family: var(--body); font-size: 15px; overflow: hidden;
+  -webkit-user-select: none; user-select: none; -webkit-font-smoothing: antialiased; touch-action: manipulation;
+}
+input, select, textarea { -webkit-user-select: text; user-select: text; font: inherit; color: inherit; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+button:disabled { cursor: default; }
+body::before {
+  content: ""; position: fixed; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(ellipse 60% 40% at 12% 8%, rgba(236,200,150,.28), transparent 70%),
+    radial-gradient(ellipse 50% 50% at 92% 95%, rgba(168,185,154,.22), transparent 70%),
+    radial-gradient(ellipse 40% 30% at 70% 20%, rgba(159,183,201,.14), transparent 70%);
+}
+body::after {
+  content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 1000; mix-blend-mode: multiply; opacity: .55;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='280' height='280'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='4' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .4 0 0 0 0 .33 0 0 0 0 .24 0 0 0 .16 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+.hand { font-family: var(--hand); }
+.q { color: var(--ink2); }
+.qq { color: var(--ink3); }
+.ink { color: var(--ink); }
+.sage { color: var(--sage); }
+
+/* ---------- dock ---------- */
+.dock-slot { position: fixed; left: 50%; transform: translateX(-50%); z-index: 70; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.dock-slot-top { top: 18px; }
+.dock-slot-bottom { bottom: 16px; flex-direction: column-reverse; }
+.dock {
+  view-transition-name: dock; position: relative;
+  display: flex; align-items: center; gap: 12px; padding: 8px 8px 8px 8px; width: 520px; max-width: calc(100vw - 40px);
+  background: rgba(251,247,238,.94); border-radius: 999px;
+  box-shadow: 0 1px 0 rgba(107,84,68,.22), 0 12px 32px -16px rgba(74,63,56,.5);
+  transition: width .45s var(--ease), padding .3s var(--ease), gap .3s;
+}
+.dock-top { width: 560px; padding: 10px 10px 10px 10px; }
+.dock.active { width: 640px; }
+.dock .face { flex: none; display: grid; place-items: center; transition: transform .4s var(--ease); }
+.dock .say { flex: 1; min-width: 0; font-family: var(--hand); font-size: 16px; line-height: 1.3; }
+.dock-top .say { font-size: 17px; }
+.dock .say .line { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.dock-bottom .say .line { -webkit-line-clamp: 1; display: block; white-space: nowrap; text-overflow: ellipsis; }
+.dock-bottom .say.nonna .line { display: -webkit-box; -webkit-line-clamp: 2; white-space: normal; font-size: 15px; line-height: 1.25; }
+.dock .say.hint .line { color: var(--ink2); }
+.dock .say small { display: block; font-family: var(--body); font-size: 11px; color: var(--ink3); }
+.dock > button { flex: none; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; color: var(--ink); transition: background .2s; }
+.dock > button:active { background: rgba(74,63,56,.07); }
+.dock .mic { background: var(--accent); color: #fff; position: relative; }
+.dock .mic.on::before { content: ""; position: absolute; inset: -5px; border-radius: 50%; border: 1.5px solid var(--accent); animation: breathe 2.8s ease-in-out infinite; }
+.dock.m-thinking .mic.on::before { animation-duration: 1.3s; }
+.dock.collapsed { width: auto; gap: 4px; padding: 6px; }
+.dock.collapsed .face, .dock.collapsed .say, .dock.collapsed .wave, .dock.collapsed .dots { display: none; }
+.wave { display: flex; gap: 3px; align-items: center; height: 26px; flex: none; }
+.wave i { width: 3px; height: 22px; border-radius: 3px; background: var(--ink3); transform: scaleY(.15); transform-origin: center; }
+.dock.m-listening .wave i { background: var(--accent); opacity: .7; }
+.dots { display: flex; gap: 4px; flex: none; }
+.dots i { width: 6px; height: 6px; border-radius: 50%; background: var(--ink3); animation: dot 1.2s ease-in-out infinite; }
+.dots i:nth-child(2) { animation-delay: .15s; } .dots i:nth-child(3) { animation-delay: .3s; }
+@keyframes dot { 0%, 100% { transform: translateY(0); opacity: .4; } 40% { transform: translateY(-4px); opacity: 1; } }
+@keyframes breathe { 0%, 100% { transform: scale(.96); opacity: .7; } 50% { transform: scale(1.14); opacity: .1; } }
+::view-transition-group(dock) { animation-duration: .55s; animation-timing-function: var(--ease); }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .3s; }
+
+.undo { font-size: 12.5px; color: var(--ink2); display: flex; align-items: center; gap: 5px; padding: 5px 12px; border-radius: 999px; background: rgba(251,247,238,.85); animation: rise .4s var(--ease); }
+@keyframes rise { from { opacity: 0; transform: translateY(4px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+
+.dock.loading .mic { opacity: .35; }
+.dock.loading .say .line { color: var(--ink2); }
+.load-bar { position: absolute; left: 22px; right: 22px; bottom: 5px; height: 3px; border-radius: 2px; background: rgba(74,63,56,.08); overflow: hidden; }
+.load-bar i { display: block; height: 100%; background: var(--accent); opacity: .7; transition: width .4s; }

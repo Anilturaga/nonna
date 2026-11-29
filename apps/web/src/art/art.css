@@ -1,0 +1,24 @@
+/* overhead art kit motion (namespaced nk-) */
+.nk{display:block;line-height:0}
+.nk svg{width:100%;height:100%;display:block;overflow:visible}
+.nk-icon.muted{opacity:.38;filter:saturate(.4)}
+.nk-steam path{animation:nk-steam 4s ease-in infinite;opacity:0}
+@keyframes nk-steam{0%{transform:translateY(6px);opacity:0}30%{opacity:.5}100%{transform:translateY(-22px);opacity:0}}
+.nk-bub{animation:nk-bub 1.8s ease-in infinite;opacity:0}
+@keyframes nk-bub{0%{transform:scale(.6);opacity:0}40%{opacity:1}100%{transform:scale(1.1);opacity:0}}
+.nk-bub,.nk-flame,.nk-ut{transform-box:fill-box;transform-origin:50% 50%}
+.nk-flame{animation:nk-flick .5s ease-in-out infinite alternate}
+@keyframes nk-flick{from{opacity:.55}to{opacity:.95}}
+.nk-sizzle{animation:nk-siz .35s steps(2) infinite}@keyframes nk-siz{50%{opacity:.15}}
+.nk-glow{animation:nk-glow 2.4s ease-in-out infinite}@keyframes nk-glow{0%,100%{opacity:.25}50%{opacity:.95}}
+.nk-m-whisk{animation:nk-circle .9s linear infinite}
+.nk-m-stir{animation:nk-circle 2.8s linear infinite}
+@keyframes nk-circle{0%{transform:translate(-6px,0)}25%{transform:translate(0,5px)}50%{transform:translate(6px,0)}75%{transform:translate(0,-5px)}100%{transform:translate(-6px,0)}}
+.nk-m-mash{animation:nk-press 1s ease-in-out infinite}@keyframes nk-press{0%,100%{transform:scale(1)}50%{transform:scale(.94)}}
+.nk-m-chop{animation:nk-chop .6s ease-in-out infinite}@keyframes nk-chop{0%,100%{transform:translate(0,0)}50%{transform:translate(-4px,3px)}}
+.nk-m-toss{animation:nk-toss 1.8s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 50%}@keyframes nk-toss{0%,60%,100%{transform:scale(1)}30%{transform:scale(1.05) rotate(4deg)}}
+.nk-m-flip{animation:nk-toss 1.4s ease-in-out infinite}
+.nk-m-baste{animation:nk-circle 3.4s ease-in-out infinite}
+.nk-m-pour{animation:nk-chop 2s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.nk *{animation:none!important}}
+.nk img{width:100%;height:100%;display:block;object-fit:contain;pointer-events:none;-webkit-user-drag:none;user-select:none}

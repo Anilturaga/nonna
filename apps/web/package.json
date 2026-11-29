@@ -1,0 +1,39 @@
+{
+  "name": "@nonna/web",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@huggingface/transformers": "^4.3.2",
+    "@nonna/shared": "workspace:*",
+    "@openuidev/lang-core": "^1.2.0",
+    "@openuidev/react-lang": "^1.2.0",
+    "@phosphor-icons/react": "^2.1.10",
+    "@ricky0123/vad-web": "^0.0.31",
+    "@ui-sdk/core": "^0.1.0-beta.17",
+    "@ui-sdk/react": "^0.1.0-beta.17",
+    "@xstate/react": "^6.1.0",
+    "hono": "^4.13.23",
+    "kokoro-js": "^1.2.1",
+    "onnxruntime-web": "^1.31.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "xstate": "^5.33.4",
+    "zod": "^4.6.7",
+    "zustand": "^5.1.0"
+  },
+  "devDependencies": {
+    "@nonna/server": "workspace:*",
+    "@statelyai/inspect": "^0.7.2",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "vite": "^8.4.0"
+  }
+}

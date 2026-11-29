@@ -1,0 +1,17 @@
+{
+  "name": "nonna",
+  "private": true,
+  "type": "module",
+  "workspaces": ["packages/*", "apps/*"],
+  "scripts": {
+    "dev": "concurrently -k -n server,web -c blue,magenta \"bun --watch apps/server/src/index.ts\" \"bun run --cwd apps/web dev\"",
+    "build": "bun run --cwd apps/web build",
+    "start": "NODE_ENV=production bun apps/server/src/index.ts",
+    "typecheck": "tsc -b",
+    "db:generate": "bun run --cwd apps/server db:generate"
+  },
+  "devDependencies": {
+    "concurrently": "^10.0.7",
+    "typescript": "^7.0.2"
+  }
+}
