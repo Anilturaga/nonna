@@ -37,17 +37,11 @@ fi
 # ---------- connectors ----------
 connection() { # provider-substring -> gateway base url, or empty
   curl -fsS --max-time 10 https://api.sprites.dev/v1/gateway/list 2>/dev/null | "$BUN" -e '
-    const want = process.argv[1];
+    const want = process.argv.at(-1);
     const data = await new Response(Bun.stdin.stream()).json().catch(() => null);
-    const found = [];
-    const walk = (v) => {
-      if (Array.isArray(v)) return v.forEach(walk);
-      if (!v || typeof v !== "object") return;
-      const p = String(v.provider ?? v.type ?? v.slug ?? "").toLowerCase();
-      if (p.includes(want)) found.push(v);
-      Object.values(v).forEach(walk);
-    };
-    walk(data);
+    // only real connections; "available" lists every provider you could add
+    const conns = Array.isArray(data?.connections) ? data.connections : [];
+    const found = conns.filter((v) => String(v.provider ?? v.type ?? v.slug ?? "").toLowerCase().includes(want));
     const c = found[0];
     if (!c) process.exit(0);
     const url = c.gateway_url ?? c.url ?? c.base_url;
