@@ -32,7 +32,7 @@ bun run typecheck
 | `NONNA_AGENT_MAX_TURNS` | `40` | restart the long-lived `claude` after N turns (keeps context small) |
 | `NONNA_TURN_TIMEOUT_MS` | `180000` | per-turn timeout |
 | `NONNA_INTERNAL_PORT` | `0` (random) | loopback-only codemode bridge port |
-| `HF_GATEWAY` | unset | Sprites Hugging Face connector, `https://api.sprites.dev/v1/gateway/huggingface/<connection_id>`; wins over `HF_BASE` |
+| `HF_GATEWAY` | unset | Sprites Hugging Face connector, `https://api.sprites.dev/v1/gateway/huggingface/<connection_id>/hub`; wins over `HF_BASE` |
 | `HF_BASE` | `https://huggingface.co` | Hub base for `/models/*` |
 | `HF_TOKEN` | unset | sent as a bearer token to the Hub (not needed through the gateway) |
 
