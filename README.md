@@ -60,8 +60,6 @@ You need a Fly.io account and a Claude subscription. Nonna's agent is the Claude
    This installs bun if it is missing, builds, and runs Nonna as the Sprite's `web` service on :8080. Run it again to update. The previous copy is kept as `~/nonna.prev-<time>`, and your data stays in `~/nonna-data`.
 4. **Open it** at `sprite url -s nonna`. It is best on an iPad in landscape, but a laptop works. By default the URL is private to your Fly org. To make it public, run `sprite url update --auth public -s nonna` and set `NONNA_PASSCODE` when you run `setup.sh`.
 
-`scripts/deploy-sprite.sh` is the other way in. It builds on your machine and pushes the tree over `sprite exec`.
-
 ## Server map (`apps/server/src`)
 
 - `db/`, `repo/`: storage. `doc_versions` is versioned and append-only (SQLite triggers reject UPDATE/DELETE). A delete writes a tombstone and a restore writes a copy. Pantry, cook, photo, asset and run logs are append-only. Pantry stock and cook state are derived at read time.
