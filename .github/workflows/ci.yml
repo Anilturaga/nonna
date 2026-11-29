@@ -16,7 +16,7 @@ jobs:
       - run: bun install --frozen-lockfile
       - name: typecheck
         run: bun run typecheck
-      - name: test (server: scheduler, codemode sandbox, storage)
+      - name: "test (server: scheduler, codemode sandbox, storage)"
         run: bun test
         working-directory: apps/server
         env:
