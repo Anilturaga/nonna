@@ -151,6 +151,16 @@ export const app = new Hono()
     console.error("[http]", err);
     return c.json({ error: "internal error" }, 500);
   })
+  // a link with the passphrase (/?key=…) lets you straight in: it sets the same cookie as the passcode screen, then drops the key from the URL
+  .use("*", async (c, next) => {
+    const key = c.req.query("key");
+    if (key === undefined || c.req.method !== "GET" || c.req.path.startsWith("/api/")) return next();
+    if (!checkPasscode(key)) return next();
+    await grant(c);
+    const u = new URL(c.req.url);
+    u.searchParams.delete("key");
+    return c.redirect(`${u.pathname}${u.search}`);
+  })
   .use("/models/*", requireAuth([]))
   .get("/models/*", (c) => serveModel(c.req.path.slice("/models/".length), c.req.raw))
   .use("/cdn/npm/*", requireAuth([]))

@@ -23,7 +23,7 @@ bun run typecheck
 | `NODE_ENV` | | `production` serves `apps/web/dist` |
 | `DATA_DIR` | `./data` | SQLite DB, photos, assets, model/CDN cache, agent scratch dir |
 | `DB_PATH` | `$DATA_DIR/nonna.db` | |
-| `NONNA_PASSCODE` | unset = auth off | passcode gate for `/api/*`, `/models/*`, `/cdn/*` (httpOnly signed cookie, 60 days) |
+| `NONNA_PASSCODE` | unset = auth off | passcode gate for `/api/*`, `/models/*`, `/cdn/*` (httpOnly signed cookie, 60 days). A link with `?key=<passcode>` signs you in directly |
 | `NONNA_SECRET` | random, persisted in `$DATA_DIR/.cookie-secret` | cookie signing key |
 | `NONNA_TZ` / `TZ` | system | the kitchen's time zone, for the agent's clock (the Sprite runs in UTC) |
 | `NONNA_AGENT` | on | `0` never starts `claude` (tests, CI) |

@@ -107,7 +107,8 @@ function AddGear({ onAdd }: { onAdd: (label: string) => void }) {
   );
 }
 
-interface Draft { name: string; skill: Profile["skill"]; prefs: string; notes: string }
+/** skill is null until it's chosen: a new cook starts with nothing picked */
+interface Draft { name: string; skill: Profile["skill"] | null; prefs: string; notes: string }
 
 function CookForm({ d, set, notes }: { d: Draft; set: (d: Draft) => void; notes: boolean }) {
   return (
@@ -129,7 +130,7 @@ function CookForm({ d, set, notes }: { d: Draft; set: (d: Draft) => void; notes:
 
 /** the same calls Nonna makes when she fills the card in: cook.add / cook.update, appliances.set, kitchen.setUpDone */
 async function save(d: Draft, g: Gear | null, cookId: string | undefined): Promise<void> {
-  const p = { name: d.name.trim() || "Cook", skill: d.skill, prefs: d.prefs.trim(), notes: d.notes.trim() };
+  const p = { name: d.name.trim() || "Cook", skill: d.skill ?? "comfortable", prefs: d.prefs.trim(), notes: d.notes.trim() };
   const exists = !!cookId && dataStore.get().profiles.some((x) => x.id === cookId);
   await api.act(exists ? "cook.update" : "cook.add", p);
   // only when the gear actually changed: kitchenOf rebuilds from the picker's simpler model
@@ -144,7 +145,7 @@ function CookCard() {
   const cook = useData(activeCook);
   const onboarded = useData((s) => s.settings.onboarded);
   const kitchen = useData((s) => s.kitchen);
-  const [d, setD] = useState<Draft>(() => ({ name: cook?.name ?? "", skill: cook?.skill ?? "comfortable", prefs: cook?.prefs ?? "", notes: cook?.notes ?? "" }));
+  const [d, setD] = useState<Draft>(() => ({ name: cook?.name ?? "", skill: cook?.skill ?? null, prefs: cook?.prefs ?? "", notes: cook?.notes ?? "" }));
   const [g, setG] = useState<Gear>(() => gearOf(kitchen));
   const [saved, setSaved] = useState(false);
   const [sure, setSure] = useState(false);

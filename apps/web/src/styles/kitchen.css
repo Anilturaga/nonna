@@ -904,3 +904,6 @@ button:focus-visible { outline: 2px solid rgba(194,96,74,.45); outline-offset: 2
 @keyframes sketch-breathe { 50% { opacity: .45; filter: grayscale(.6); } }
 .sketch-note { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%) rotate(-2deg); display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px;
   font-family: var(--hand); font-size: 14px; color: #6b5444; background: rgba(253,249,238,.92); border-radius: 3px; box-shadow: 0 1px 2px rgba(74,63,56,.18); white-space: nowrap; }
+
+/* what you're saying: one line that keeps the newest words in view (Dock scrolls it to the end) */
+.dock .say.live .line { display: block; -webkit-line-clamp: unset; white-space: nowrap; overflow: hidden; text-overflow: clip; }

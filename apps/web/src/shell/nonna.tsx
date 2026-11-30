@@ -164,6 +164,8 @@ export function NonnaProvider({ children }: { children: ReactNode }) {
   // voice: "Hey Nonna" opens recording; a pause when you stop talking (or a tap on the mic) sends it
   const buffer = useRef("");
   const recording = useRef(false);
+  /** woken before set-up: if nothing follows her name, the message is "Hello Nonna" */
+  const hello = useRef(false);
   const pause = useRef<ReturnType<typeof setTimeout> | null>(null);
   const stopPause = (): void => { if (pause.current) clearTimeout(pause.current); pause.current = null; };
   const startRecording = useCallback(() => {
@@ -177,7 +179,9 @@ export function NonnaProvider({ children }: { children: ReactNode }) {
   }, [dock]);
   const endRecording = useCallback((send: boolean) => {
     stopPause();
-    const text = buffer.current.trim();
+    const greeting = hello.current;
+    hello.current = false;
+    const text = buffer.current.trim() || (send && greeting ? "Hello Nonna" : "");
     buffer.current = "";
     recording.current = false;
     voice.current?.setConversation(false);
@@ -238,9 +242,12 @@ export function NonnaProvider({ children }: { children: ReactNode }) {
       off = [
         v.subscribe(engine),
         v.on("wake", () => {
-          // before set-up, "Hello Nonna" is the whole message: it starts the welcome conversation
-          if (!dataStore.get().settings.onboarded && !recording.current) return void say("Hello Nonna");
-          if (!recording.current) startRecording();
+          // before set-up, her name on its own ("Hello Nonna") starts the welcome; anything said after it is an answer
+          if (recording.current) return;
+          hello.current = !dataStore.get().settings.onboarded;
+          startRecording();
+          // a greeting needs no long wait: if nothing follows, it goes as "Hello Nonna"
+          if (hello.current) { stopPause(); pause.current = setTimeout(() => endRef.current(true), PAUSE_MS * 2); }
         }),
         v.on("transcript", ({ text, final }) => {
           if (!recording.current) return;
@@ -255,7 +262,7 @@ export function NonnaProvider({ children }: { children: ReactNode }) {
           buffer.current = joined;
           dock.send({ type: "HEARD", text: joined, final: false });
           // a pause after this sends it
-          pause.current = setTimeout(() => endRef.current(true), joined ? PAUSE_MS : NOTHING_MS);
+          pause.current = setTimeout(() => endRef.current(true), joined || hello.current ? PAUSE_MS : NOTHING_MS);
         }),
         v.on("heard", ({ text, final }) => dock.send({ type: "CAPTION", text, final })),
         v.on("speaking", ({ on }) => dock.send({ type: "SPEAK", on })),

@@ -179,6 +179,9 @@ export function Dock() {
   // small until it's used: it widens for typing, or to show what you're saying as you say it
   const live = caption.text && (!caption.final || now - caption.at < 3500) ? caption.text : "";
   const hearing = recording || !!live;
+  // while you talk, keep the newest words in view: the line scrolls to its end
+  const liveLine = useRef<HTMLSpanElement>(null);
+  useLayoutEffect(() => { const el = liveLine.current; if (el) el.scrollLeft = el.scrollWidth; }, [live]);
   // what Nonna just said shows in the bar while it's fresh (tap it to type instead)
   const said = line.who === "nonna" && line.text && saidAt !== dismissed && now - saidAt < readMs(line.text) ? line.text : "";
   const showSaid = !!said && !hearing && !focus && !typed;
@@ -202,7 +205,7 @@ export function Dock() {
         <span className="dock-nonna" aria-hidden><NonnaFace mood={moodFor(m)} size={FACE.home} /></span>
         {hearing ? (
           <div className="say live" aria-live="polite">
-            <span className="line">{live ? `“${live}”` : "I’m listening…"}</span>
+            <span className="line" ref={liveLine}>{live ? `“${live}”` : "I’m listening…"}</span>
           </div>
         ) : (
           <form className="type" onSubmit={(e) => { e.preventDefault(); send(); }}>
